@@ -61,3 +61,41 @@ Note: This process was adopted for the freeCodeCamp YouTube video on drone progr
   drone.land()
   time.sleep(1)
   ```
+
+  You could also cause a drone to rotate:
+  ```python
+  drone.rotate(5) #titls to the right
+  drone.rotate(-5) #tilts to the left
+  ```
+
+  You can set the speed of the drone in simulation, The operating speed is 20cm/s. The code below sets it to 50 cm/s
+  ```python
+  drone.set_speed(50)
+  ```
+
+
+  There is a second method of moving the drone which is using RC control
+  Here, the initializing and final block stays the same but we remove the move_forward, move_backward etc methods from the code and replace it with the 'send_rc_control' method as seen below.
+
+ ```python
+  from pysimverse import Drone
+  import time
+
+  #initializing...
+  drone= Drone()
+  drone.connect()
+  drone.take_off()
+  time.sleep(3)
+
+#add this to initilaizing block
+  left_right= 20
+  forward_backward= 30
+  up_down=30
+  yaw=40
+
+  #main command block
+  drone.send_rc_control(left_right, forward_backward, up_down, yaw)
+
+  #flight end block
+  drone.land()
+  time.sleep(1)
